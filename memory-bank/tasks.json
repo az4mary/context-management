@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "project": "context-management Pilot (Flat Single-Project Repo)",
+  "workspace_root": "E:\\PROJECTS\\GITHUB\\az4mary\\context-management",
+  "updated_at": "2026-12-19",
+  "provenance": {
+    "source_repo": "e:\\PROJECTS\\GITHUB\\az4mary\\zyne.store",
+    "source_commit": "2235f35",
+    "consultation_id": "ec0a2d40d8b95622",
+    "git_remote_origin": "https://github.com/az4mary/ROOT.git",
+    "baseline_commit": "a4a17bf",
+    "migration_archive": "sessions/2026-12-19-context-management-migration.md"
+  },
+  "pilot_migration": {
+    "layout": "flat_single_project_repo",
+    "status": "completed",
+    "qa_summary": "5/5 PASS (3/3 SHA-256 parity, 34/34 relative links, 12/12 Jump Map verbatim matches, 17,537B / ~4,385-token cold-boot footprint, 0 BOM/CRLF/temp artifacts)",
+    "milestones": {
+      "audit": {
+        "status": "completed",
+        "notes": "Verified baseline repo (.gitattributes LF normalization, initial commit a4a17bf) and source SHA-256 hashes from zyne.store @ 2235f35."
+      },
+      "scaffold_flat_repo": {
+        "status": "completed",
+        "notes": "Built flat single-project workspace at E:\\PROJECTS\\GITHUB\\az4mary\\context-management (1 repo per project): AGENTS.md, index.md, .gitignore, .gitattributes, .agents/rules, .agents/skills/{context-window-architect,ingest-source,session-handover}, memory-bank, raw, wiki, sessions, deliverables."
+      },
+      "copy_adapt_and_qa_fixes": {
+        "status": "completed",
+        "notes": "Preserved 3 immutable/canonical files byte-exact with verified SHA-256 parity, renamed migration archive to sessions/2026-12-19-context-management-migration.md, and resolved all 5 Independent QA defects (unified canonical Agreements #1-#7, added Agreement #7 Gemini Web High-Thinking rule to SKILL.md and handover, fixed 12 sections (0-11) in index.md, removed inaccurate staged wording in activeContext.md, clarified zero modifications/deletions in zyne.store)."
+      },
+      "final_qa_commit_and_push": {
+        "status": "completed",
+        "notes": "Independent QA passed 5/5 (3/3 SHA-256 parity, 34/34 relative links, 12/12 Jump Map verbatim matches, 17,537B / ~4,385-token cold-boot footprint, 0 BOM/CRLF/temp artifacts); committed with structured Agreement #6 prefixes (ingest: and handover:) and pushed to origin/main."
+      },
+      "end_to_end_verification": {
+        "status": "completed",
+        "notes": "Post-push verification completed: clean working tree, local HEAD matches origin/main, valid tasks.json, UTF-8 no-BOM/LF compliance, 0 broken relative links, exact 5-section activeContext.md schema, 0 stray/temp files, verified cold-boot footprint (17,537B / ~4,385 tokens < 30K), and legacy ROOT directory absent."
+      }
+    }
+  },
+  "remediation_gate": {
+    "status": "OPEN (0)",
+    "completed": [
+      "HCM-011"
+    ],
+    "next_in_queue": "HCM-003",
+    "wave_1_sequence": [
+      "HCM-003",
+      "HCM-004",
+      "HCM-002",
+      "HCM-005",
+      "HCM-012"
+    ],
+    "remaining_count": 14,
+    "requires_owner_approval_per_patch": true,
+    "source_reports": [
+      "raw/handbook-independent-audit.md",
+      "raw/handbook-remediation-plan.md"
+    ],
+    "notes": "HCM-011 applied and verified in zyne.store @ 8ee687d (carried byte-exact into wiki/context-window-management-guide.md). Revised HCM-003 and remaining 13 patches require explicit owner authorization."
+  },
+  "post_patches_queue": [
+    {
+      "id": "prompt_expert_consultation",
+      "status": "queued",
+      "blocked_by": "remediation_gate",
+      "notes": "Schedule cross-discipline Prompt Expert Agent consultation after authorized handbook remediation patches complete."
+    }
+  ],
+  "compaction_state": {
+    "compactions_since_reset": 0,
+    "max_before_reset": 2,
+    "last_compaction_at": null,
+    "policy": "Sync-gated /compact via session-handover skill (Agreement #5); force fresh-chat reset after 2 compactions, in Red Band (> 50% or 100K-150K), or on phase shifts."
+  }
+}
