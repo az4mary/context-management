@@ -36,8 +36,7 @@ Once the subagent completes:
 
 ## 4. State Sync & Structured Git Commit (Agreements #5, #6)
 
-1. Surgically update `memory-bank/activeContext.md` (fixed 5-section schema; functional pruning invariant) and `memory-bank/tasks.json`.
-2. Verify `git status --short` is clean of stray scratch files.
-3. Commit and push to `origin` using the appropriate prefix (never create `log.md`):
+1. Surgically update `memory-bank/activeContext.md` (fixed 5-section schema; functional pruning invariant) and `memory-bank/tasks.json` (validated via Windows PowerShell 5.1 `Get-Content memory-bank/tasks.json -Raw | ConvertFrom-Json | Out-Null`).
+2. Verify no stray scratch files remain, then assign the dedicated Git subagent to stage, commit, and push to `origin`—leaving a clean workspace (`git status --short` empty) every turn, except when the Architect (owner) explicitly advises otherwise—using the appropriate prefix (never create `log.md`):
    - `ingest: [First Name Last Name] <summary>` when registering raw immutable sources.
    - `wiki: [First Name Last Name] <summary>` when adding or updating synthesized `wiki/` knowledge.

@@ -1,45 +1,56 @@
 {
-  "schema_version": "1.0",
-  "project": "context-management Pilot (Flat Single-Project Repo)",
+  "schema_version": "1.1",
+  "project": "context-management (Standalone Independent Repository)",
   "workspace_root": "E:\\PROJECTS\\GITHUB\\az4mary\\context-management",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "provenance": {
-    "source_repo": "e:\\PROJECTS\\GITHUB\\az4mary\\zyne.store",
-    "source_commit": "2235f35",
+    "repository_mode": "standalone_independent",
+    "decoupled_from": "zyne.store (decoupled 2026-12-23 per Owner Ratification Gate B Option 2)",
     "consultation_id": "ec0a2d40d8b95622",
-    "git_remote_origin": "https://github.com/az4mary/ROOT.git",
+    "git_remote_origin": "https://github.com/az4mary/context-management.git",
     "baseline_commit": "a4a17bf",
+    "ratified_prd": "deliverables/2026-12-20-context-management-architecture-prd.md",
     "migration_archive": "sessions/2026-12-19-context-management-migration.md"
+  },
+  "prd_ratification_and_remediation": {
+    "status": "completed",
+    "ratified_at": "2026-12-23",
+    "gate_a": "executed (reverted AUDIT-SMOKE-TEST, fixed raw/_index.md L3, added Turn-1 Cold-Boot Contract to AGENTS.md §4, added PS 5.1 ConvertFrom-Json check to session-handover/SKILL.md, fixed 24,000 B vs 46,080 B across all 6 files, updated git_remote_origin to context-management.git, pruned 5x duplicated Agreements #1-#7, deleted audit-bundle.txt and superseded Turn-1 PRD, relocated 2026-12-20 audits byte-exact into raw/2026-12-20-*.md, updated README.md and index.md)",
+    "gate_b": "Option 2 executed (completely independent standalone repo decoupled from zyne.store; split .agents/skills/context-window-architect/SKILL.md into lean router + references/compaction-and-governance.md & references/orchestration-and-consultation.md; clarified run_workflow vs deprecated .agents/workflows/ and transcript.jsonl telemetry-only scope; added top-of-file Read-Ceiling Guard banner to wiki/context-window-management-guide.md)",
+    "toggle_1": "dedicated subagent commit and push every turn for a clean workspace (git status --short empty), except when Architect (owner) explicitly advises otherwise",
+    "toggle_2": "ratified PRD placed at deliverables/2026-12-20-context-management-architecture-prd.md (canonical Gemini Gem Knowledge export source); all repo files relocated and named per Directory Tree specifications",
+    "subagent_model_policy": "purely task-driven subagent model and thinking-level selection"
   },
   "pilot_migration": {
     "layout": "flat_single_project_repo",
     "status": "completed",
-    "qa_summary": "5/5 PASS (3/3 SHA-256 parity, 34/34 relative links, 12/12 Jump Map verbatim matches, 17,537B / ~4,385-token cold-boot footprint, 0 BOM/CRLF/temp artifacts)",
+    "qa_summary": "Initial 2026-12-19 migration passed 5/5 QA; superseded operationally by 2026-12-23 Gate A + Gate B Option 2 standalone ratification.",
     "milestones": {
       "audit": {
         "status": "completed",
-        "notes": "Verified baseline repo (.gitattributes LF normalization, initial commit a4a17bf) and source SHA-256 hashes from zyne.store @ 2235f35."
+        "notes": "Verified baseline repo (.gitattributes LF normalization, initial commit a4a17bf) and initial source SHA-256 hashes."
       },
       "scaffold_flat_repo": {
         "status": "completed",
-        "notes": "Built flat single-project workspace at E:\\PROJECTS\\GITHUB\\az4mary\\context-management (1 repo per project): AGENTS.md, index.md, .gitignore, .gitattributes, .agents/rules, .agents/skills/{context-window-architect,ingest-source,session-handover}, memory-bank, raw, wiki, sessions, deliverables."
+        "notes": "Built flat single-project workspace at E:\\PROJECTS\\GITHUB\\az4mary\\context-management (1 repo per project)."
       },
       "copy_adapt_and_qa_fixes": {
         "status": "completed",
-        "notes": "Preserved 3 immutable/canonical files byte-exact with verified SHA-256 parity, renamed migration archive to sessions/2026-12-19-context-management-migration.md, and resolved all 5 Independent QA defects (unified canonical Agreements #1-#7, added Agreement #7 Gemini Web High-Thinking rule to SKILL.md and handover, fixed 12 sections (0-11) in index.md, removed inaccurate staged wording in activeContext.md, clarified zero modifications/deletions in zyne.store)."
+        "notes": "Completed initial 2026-12-19 migration and resolved all 5 initial QA items."
       },
       "final_qa_commit_and_push": {
         "status": "completed",
-        "notes": "Independent QA passed 5/5 (3/3 SHA-256 parity, 34/34 relative links, 12/12 Jump Map verbatim matches, 17,537B / ~4,385-token cold-boot footprint, 0 BOM/CRLF/temp artifacts); committed with structured Agreement #6 prefixes (ingest: and handover:) and pushed to origin/main."
+        "notes": "Committed initial baseline with structured Agreement #6 prefixes and pushed to origin/main."
       },
       "end_to_end_verification": {
         "status": "completed",
-        "notes": "Post-push verification completed: clean working tree, local HEAD matches origin/main, valid tasks.json, UTF-8 no-BOM/LF compliance, 0 broken relative links, exact 5-section activeContext.md schema, 0 stray/temp files, verified cold-boot footprint (17,537B / ~4,385 tokens < 30K), and legacy ROOT directory absent."
+        "notes": "Verified initial cold-boot footprint and clean working tree."
       }
     }
   },
   "remediation_gate": {
     "status": "OPEN (0)",
+    "target_file": "wiki/context-window-management-guide.md",
     "completed": [
       "HCM-011"
     ],
@@ -57,7 +68,7 @@
       "raw/handbook-independent-audit.md",
       "raw/handbook-remediation-plan.md"
     ],
-    "notes": "HCM-011 applied and verified in zyne.store @ 8ee687d (carried byte-exact into wiki/context-window-management-guide.md). Revised HCM-003 and remaining 13 patches require explicit owner authorization."
+    "notes": "HCM-011 already applied in wiki/context-window-management-guide.md. Revised HCM-003 and remaining 13 patches require explicit owner authorization per patch (tracked independently inside context-management)."
   },
   "post_patches_queue": [
     {

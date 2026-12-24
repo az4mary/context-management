@@ -1,5 +1,7 @@
 # Locked Consensus Record — `context-management` Architecture
 
+> **Operational Status Note (`2026-12-23`):** Historical pilot consensus record — codified and superseded operationally by the owner-ratified [2026-12-20-context-management-architecture-prd.md](2026-12-20-context-management-architecture-prd.md).
+>
 > **Date:** `2026-12-19`  
 > **Status:** Locked (Owner-Approved Flat Single-Project Repository Architecture; 1 repo per project)  
 > **Workspace Scope:** `E:\PROJECTS\GITHUB\az4mary\context-management`  
@@ -30,7 +32,7 @@ During consultation `ec0a2d40d8b95622`, one open governance question remained fo
   - Maintain a **fixed 5-section schema** (`Current Objective`, `Locked Decisions`, `Active File Pointers`, `Open Blockers`, `Immediate Next Action`).
   - Keep `activeContext.md` lean strictly by **function**—promote resolved items, durable findings, and completed narratives to `wiki/` or `sessions/`, or delete obsolete notes outright.
   - **Reject arbitrary line or token limits** (no `100`-line or `150`-line soft or hard cap on `activeContext.md` or specialist handovers).
-  - **Enforce numeric ceilings ONLY where verified platform hard limits exist** (`24,000` bytes / `800` lines; see Section 3).
+  - **Enforce numeric ceilings ONLY where verified platform hard limits exist** (`read_file`'s `800`-line / `46,080`-byte ceiling for `activeContext.md` and specialist handovers; `24,000`-byte per-file preload truncation cap on rule files and preloaded `SKILL.md` bodies; see Section 3).
   - **Specialist Advisory Rule:** Prescribe the 3 canonical files to specialist agents strictly by **function** (Operating Skill, Living Reference/Playbook, Active Charter & Handover / Live State)—never arbitrary filenames or arbitrary line limits.
 
 ---
@@ -68,8 +70,8 @@ During consultation `ec0a2d40d8b95622`, one open governance question remained fo
 
 ### Pilot Verification Acceptance Criteria
 
-- [ ] **Byte-exact provenance:** All 3 migrated files from `zyne.store @ 2235f35` match source SHA-256 hashes identically.
-- [ ] **Zero origin impact:** `e:\PROJECTS\GITHUB\az4mary\zyne.store` has zero modifications, moves, or deletions.
+- [ ] **Byte-exact provenance:** All 3 migrated files from `zyne.store @ 2235f35` match source SHA-256 hashes identically. `[Superseded 2026-12-23: decoupled as independent repo per Owner Ratification]`
+- [ ] **Zero origin impact:** `e:\PROJECTS\GITHUB\az4mary\zyne.store` has zero modifications, moves, or deletions. `[Historical 2026-12-19 pilot criterion; decoupled as independent repo 2026-12-23 per Owner Ratification]`
 - [ ] **Clean formatting & schema:** All authored files are UTF-8 without BOM, LF (`\n`), valid relative links, zero unescaped `$` pairs in Markdown prose, and `memory-bank/tasks.json` parses cleanly via `ConvertFrom-Json`.
 - [ ] **Platform bounds respected:** `AGENTS.md` and every rule/skill file sit well beneath `24,000` bytes and `500` lines.
 - [ ] **End-to-end boot check (post-commit):** Fresh `context-management` window boots `<= 30K` tokens (`< 6%`), discovers skills under `.agents/skills/`, routes via `index.md` + `SKILL.md` without preloading `raw/` or bulk-reading `wiki/context-window-management-guide.md`, and commits cleanly with structured prefixes.

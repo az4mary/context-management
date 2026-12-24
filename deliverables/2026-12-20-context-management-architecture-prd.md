@@ -2,11 +2,11 @@
 
 - **Document Version:** 2.0 (Hardened & Evidence-Classified)
 - **Date:** 2026-12-20
-- **Status:** Jointly Approved by Hannah Lindholm & Gemini Web (`Neon · High`) — Ready for Owner Ratification
+- **Status:** Ratified by Owner (2026-12-23) — Active Canonical Architecture (Standalone Independent Repository)
 - **Co-Authors:** Hannah Lindholm (Chief Context Engineering Architect, Antigravity) & Gemini Web (`Neon · High`, Thread `ec0a2d40d8b95622`)
 - **Target Runtime:** Google Antigravity on Windows PowerShell 5.1
-- **Scope:** Standalone 1-repo-per-project research and engineering workspaces (Pilot repository: `E:\PROJECTS\GITHUB\az4mary\context-management`)
-- **Single-Source-of-Truth Note:** Updated in place per owner directive; post-ratification placement (`deliverables/` vs. `wiki/`) and Gemini Gem Knowledge export are governed by Owner Toggle 2 in Section 5.
+- **Scope:** Standalone, completely independent 1-repo-per-project workspace (`E:\PROJECTS\GITHUB\az4mary\context-management`; decoupled from `zyne.store`)
+- **Single-Source-of-Truth Note:** Relocated to `deliverables/2026-12-20-context-management-architecture-prd.md` per Owner Ratification (Toggle 2 Option A); serves as the single canonical Gemini Gem Knowledge export source.
 
 ---
 
@@ -46,6 +46,7 @@ This PRD establishes a deterministic, evidence-classified context-management arc
 ### Agreement #3 — Subagent Isolation as Primary Defense
 - **Delegation Trigger *(Tunable Heuristic + Hard Policy Gate on `raw/`)*:** Any read touching `raw/`, `> 2` documents, or `> ~300` combined lines MUST run inside a **fresh disposable subagent** returning a distilled brief (`<= 1,500` tokens *(Tunable Heuristic)*).
 - **No Reuse of Raw-Contaminated Subagents *(Platform-Specific Behavior)*:** Because idle Antigravity subagents retain their full prior conversation history when re-awakened, subagents that ingested `raw/` MUST NOT be reused across batches.
+- **Task-Driven Model & Thinking-Level Selection *(Operational Rule — Owner Directive 2026-12-23)*:** Select every subagent's model and thinking level purely based on task requirements (lightweight fast tiers for deterministic mechanical tasks such as file relocation, link/schema validation, and Git commit/push; higher-reasoning models and thinking levels for complex synthesis, architectural trade-offs, and hostile verification — never a fixed blanket default).
 - **Coordinator-Only Index & State Writes *(Hard Policy Gate)*:** Subagents return distilled findings; only the main coordinator mutates `index.md`, `raw/_index.md`, `memory-bank/activeContext.md`, and `memory-bank/tasks.json` to prevent concurrent write conflicts and drift.
 - **When to Use Separate User Chats *(Operational Rule)*:** Reserve separate user chats for interactive high-judgment triage, Day-0 bulk onboarding, and hard phase pivots.
 
@@ -75,9 +76,8 @@ This PRD establishes a deterministic, evidence-classified context-management arc
 ### Agreement #6 — Four Active Write Surfaces, Drop `log.md` & Commit-vs.-Push Policy
 - **Drop `log.md` in Git Repositories *(Hard Policy Gate)*:** Do NOT create or maintain a root `log.md` in Git-tracked repositories (`log.md` is retained only for non-Git vaults). Restrict routine active write surfaces to `wiki/`, `deliverables/`, `memory-bank/`, and indexes (`index.md` / `raw/_index.md`).
 - **Structured Git Commit Prefixes *(Operational Standard)*:** Replace `log.md` with structured commit prefixes (`ingest:`, `wiki:`, `deliverable:`, `handover:`) plus agent attribution (`[First Last]`) and inspect recent history via `git log --oneline -n 20`.
-- **Every-Turn Commit vs. Push Policy *(Engineering Heuristic — Owner Toggle 1)*:**
-  - **Recommended PRD Default:** Run **local `git commit` on every substantive turn** (fast, atomic crash checkpoint, offline-safe, zero remote commit noise) and **`git push` at milestone completion, session handover, or pre-compaction**.
-  - **Alternative Toggle:** Retain current `AGENTS.md §4` every-turn `commit and push` if the owner requires immediate remote backup parity on every turn.
+- **Every-Turn Commit vs. Push Policy *(Owner-Ratified Rule — Toggle 1)*:**
+  - **Ratified Operational Rule:** Delegate `git commit` + `git push` to a dedicated Git subagent on **every substantive turn** so the workspace stays clean (`git status --short` empty) every turn, except when the Architect (owner) explicitly advises otherwise.
 
 ### Agreement #7 — Platform-Spec Rigor, Modular Jump-Map Skills & Immutable KV-Cache Prefix
 - **Disambiguated Antigravity Hard Limits *(Platform-Specific Hard Limits)*:**
@@ -147,9 +147,13 @@ This PRD establishes a deterministic, evidence-classified context-management arc
 
 ## 5. Harmonized Repo Remediation Backlog & Owner Approval Gates
 
-*Status: Strictly zero repo files outside this PRD have been modified pending explicit owner authorization.*
+*Ratification Status (`2026-12-23`):*
+- **Gate A (9 items):** `RATIFIED & EXECUTED (2026-12-23)`
+- **Gate B:** `RATIFIED & EXECUTED — Option 2 (Standalone Independent Repository, decoupled from zyne.store)`
+- **Toggle 1:** `RATIFIED — Subagent-delegated every-turn commit and push + clean workspace every turn (except when Architect/owner explicitly advises otherwise)`
+- **Toggle 2:** `RATIFIED — Placed at deliverables/2026-12-20-context-management-architecture-prd.md (Option A) and canonical Gemini Gem Knowledge export source; all repo files placed/named per Directory Tree specifications`
 
-### Gate A — Baseline Cleanup & Factual Alignment *(Between-Session Only)*
+### Gate A — Baseline Cleanup & Factual Alignment *(RATIFIED & EXECUTED 2026-12-23)*
 1. **Revert Smoke-Test Diff:** Remove uncommitted `[AUDIT-SMOKE-TEST]` entries from `memory-bank/activeContext.md` and `memory-bank/tasks.json`.
 2. **Fix `raw/_index.md` Contradiction:** Remove `(or targeted line-range read)` from `raw/_index.md` L3 to align strictly with `AGENTS.md §3`.
 3. **Add Universal Cold-Boot Bundle to `AGENTS.md §4`:** Insert one concise bullet defining the Turn-1 allowlist/denylist without adding any new `always_on` rule files.
@@ -160,14 +164,14 @@ This PRD establishes a deterministic, evidence-classified context-management arc
 8. **Clean Live Root Drift (`HEAD 64a861b`):** Delete temporary/superseded root files (`audit-bundle.txt`, superseded Turn-1 `context-management-architecture-prd.md`), and archive `Independent-Verbatim-Audit-repo.md` and `Independent-Audit-prd.md` under `raw/` with `raw/_index.md` updated.
 9. **Re-Verify:** Commit with structured prefixes (`wiki:` / `handover:`), push, and run a fresh-chat read-only cold-boot delta check verifying AC-1 through AC-7.
 
-### Gate B — `zyne.store` Parity Policy *(Owner Selects One Option)*
-- **Option 1 — Preserve Strict `zyne.store` SHA-256 Parity:** Verify every H2 section of `wiki/context-window-management-guide.md` is `< 46,080` B without editing the guide, and defer splitting `.agents/skills/context-window-architect/SKILL.md`.
-- **Option 2 — Decouple `context-management` as Canonical:** Split `.agents/skills/context-window-architect/SKILL.md` (`21,849` B) into a lean functional router + `.agents/skills/context-window-architect/references/*.md` (no arbitrary KB cap), clarify `run_workflow` vs. deprecated `.agents/workflows/` and `transcript.jsonl` telemetry-only scope, and add a top-of-file read-ceiling guard banner to `wiki/context-window-management-guide.md` in `context-management` only.
-- **Option 3 — Mirror Back to `zyne.store`:** Execute Option 2 in `context-management` and queue a follow-up parity sync to `zyne.store`, sequenced **after** (or coordinated with) Morgan Ellis's active `OPEN (0)` remediation gate so the `887`-line handbook patch anchors do not shift.
+### Gate B — `zyne.store` Parity Policy *(RATIFIED & EXECUTED 2026-12-23: Option 2)*
+- **Option 1 — Preserve Strict `zyne.store` SHA-256 Parity:** *(Not selected)* Verify every H2 section of `wiki/context-window-management-guide.md` is `< 46,080` B without editing the guide, and defer splitting `.agents/skills/context-window-architect/SKILL.md`.
+- **Option 2 — Decouple `context-management` as Canonical *(SELECTED & EXECUTED 2026-12-23)*:** Split `.agents/skills/context-window-architect/SKILL.md` into a lean functional router + `.agents/skills/context-window-architect/references/*.md` (no arbitrary KB cap), clarify `run_workflow` vs. deprecated `.agents/workflows/` and `transcript.jsonl` telemetry-only scope, and add a top-of-file read-ceiling guard banner to `wiki/context-window-management-guide.md` in `context-management` only.
+- **Option 3 — Mirror Back to `zyne.store`:** *(Not selected)* Execute Option 2 in `context-management` and queue a follow-up parity sync to `zyne.store`, sequenced **after** (or coordinated with) Morgan Ellis's active `OPEN (0)` remediation gate so the `887`-line handbook patch anchors do not shift.
 
-### Owner Ratification Toggles
-1. **Toggle 1 — Commit vs. Push Cadence:** Confirm PRD default (**local `git commit` every substantive turn + `git push` at milestone / handover / pre-compaction**) OR retain `AGENTS.md §4` every-turn `commit and push`.
-2. **Toggle 2 — Post-Ratification PRD Placement & Gem Knowledge Export:** Keep ratified PRD at root OR relocate/mirror to `deliverables/2026-12-20-context-management-architecture-prd.md` (Option A, activates `deliverable-style.md`) or `wiki/context-management-architecture-prd.md` (Option B), and export as the single canonical Gemini Gem Knowledge file.
+### Owner Ratification Toggles *(RATIFIED 2026-12-23)*
+1. **Toggle 1 — Commit vs. Push Cadence *(RATIFIED)*:** Subagent-delegated every-turn `git commit` + `git push` + clean workspace (`git status --short` empty) every turn, except when Architect (owner) explicitly advises otherwise.
+2. **Toggle 2 — Post-Ratification PRD Placement & Gem Knowledge Export *(RATIFIED — Option A)*:** Placed at `deliverables/2026-12-20-context-management-architecture-prd.md` (activating [deliverable-style.md](../.agents/rules/deliverable-style.md)) as the single canonical Gemini Gem Knowledge export source; all repository files placed/relocated/named per Directory Tree specifications.
 
 ---
 
@@ -175,4 +179,4 @@ This PRD establishes a deterministic, evidence-classified context-management arc
 
 - **Antigravity Lead (`Hannah Lindholm`):** APPROVED (`2026-12-20`) — All primary citations, Antigravity limits, live `HEAD 64a861b` ground truth, and evidence classifications verified.
 - **Gemini Web (`Neon · High`, Thread `ec0a2d40d8b95622`):** APPROVED (`2026-12-20`) — All 7 Agreements, Point 8 ruling, 5 precision refinements, evidence classifications, and Gate A/B/Toggle definitions verified; zero remaining defects.
-- **Owner Ratification:** *Pending approval of Gate A, Gate B (Option 1 / 2 / 3), Toggle 1, and Toggle 2.*
+- **Owner Ratification:** `APPROVED (2026-12-23) — Ratified Gate A, Gate B Option 2 (completely independent repo separated from zyne.store), Toggle 1 (dedicated subagent commit & push every turn + clean workspace every turn unless Architect/owner advises otherwise), and Toggle 2 (all files placed/relocated/named per Directory Tree specifications).`
