@@ -27,10 +27,10 @@ Executed the owner-ratified (`2026-12-23`) architecture plan on `E:\PROJECTS\GIT
 
 ## Open Blockers
 
-- **Handbook Remediation Gate (`OPEN (0)`):** Independent audit & remediation proposals (`raw/handbook-independent-audit.md`, `raw/handbook-remediation-plan.md`) track `14` remaining unapplied patches for `wiki/context-window-management-guide.md` (`HCM-011` already applied). Revised `HCM-003` (next in Wave 1: `HCM-003` -> `HCM-004` -> `HCM-002`+`005` -> `HCM-012`) and remaining patches require explicit owner authorization per patch.
+- **Handbook Remediation Gate (`OPEN (0)`):** Independent audit & remediation proposals (`raw/handbook-independent-audit.md`, `raw/handbook-remediation-plan.md`) track `14` remaining unapplied patches for `wiki/context-window-management-guide.md` (`HCM-011` already applied, now at `L891`). Note: adding the 4-line top-of-file Read-Ceiling Guard banner shifted pre-existing handbook line anchors by **`+4` lines** (`887` -> `891`). Revised `HCM-003` (next in Wave 1: `HCM-003` -> `HCM-004` -> `HCM-002`+`005` -> `HCM-012`) and remaining patches require explicit owner authorization per patch.
 - **Post-Patches Queue:** Prompt Expert Agent consultation remains queued behind completion of authorized handbook remediation patches.
 
 ## Immediate Next Action
 
-1. Complete dedicated Git Release & Push subagent commit/push and Independent AC-1–AC-7 + Wiki Lint verification (confirming `git status --short` empty).
-2. Await explicit owner authorization before applying revised `HCM-003` (next in Wave 1) against `wiki/context-window-management-guide.md` (and optionally exporting `deliverables/2026-12-20-context-management-architecture-prd.md` to Gemini Gem Knowledge).
+1. Await explicit owner authorization before applying revised `HCM-003` (rebased `+4` lines for the Read-Ceiling Guard banner) against `wiki/context-window-management-guide.md`.
+2. Optionally export [deliverables/2026-12-20-context-management-architecture-prd.md](../deliverables/2026-12-20-context-management-architecture-prd.md) as the single canonical Gemini Gem Knowledge file.

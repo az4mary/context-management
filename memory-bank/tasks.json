@@ -19,7 +19,8 @@
     "gate_b": "Option 2 executed (completely independent standalone repo decoupled from zyne.store; split .agents/skills/context-window-architect/SKILL.md into lean router + references/compaction-and-governance.md & references/orchestration-and-consultation.md; clarified run_workflow vs deprecated .agents/workflows/ and transcript.jsonl telemetry-only scope; added top-of-file Read-Ceiling Guard banner to wiki/context-window-management-guide.md)",
     "toggle_1": "dedicated subagent commit and push every turn for a clean workspace (git status --short empty), except when Architect (owner) explicitly advises otherwise",
     "toggle_2": "ratified PRD placed at deliverables/2026-12-20-context-management-architecture-prd.md (canonical Gemini Gem Knowledge export source); all repo files relocated and named per Directory Tree specifications",
-    "subagent_model_policy": "purely task-driven subagent model and thinking-level selection"
+    "subagent_model_policy": "purely task-driven subagent model and thinking-level selection",
+    "qa_verification": "Independent AC-1 through AC-7 & Wiki Lint QA passed (16,126 B / ~4,032 est. tokens Turn-1 cold boot, 84/84 relative links + 87/87 TOC anchors valid, 12/12 Jump Map verbatim matches, max H2 17,591 B < 46,080 B, 4/4 raw SHA-256 verified LF-deterministic, 0 BOM/CRLF, clean workspace)."
   },
   "pilot_migration": {
     "layout": "flat_single_project_repo",
@@ -68,7 +69,7 @@
       "raw/handbook-independent-audit.md",
       "raw/handbook-remediation-plan.md"
     ],
-    "notes": "HCM-011 already applied in wiki/context-window-management-guide.md. Revised HCM-003 and remaining 13 patches require explicit owner authorization per patch (tracked independently inside context-management)."
+    "notes": "HCM-011 already applied in wiki/context-window-management-guide.md (now at L891). Note: the 4-line top-of-file Read-Ceiling Guard banner shifted pre-existing handbook line anchors by +4 lines (887 -> 891). Revised HCM-003 (rebased +4 lines) and remaining 13 patches require explicit owner authorization per patch (tracked independently inside context-management)."
   },
   "post_patches_queue": [
     {

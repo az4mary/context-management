@@ -3,7 +3,7 @@
 > **Session Date:** `2026-12-19`  
 > **Archive Type:** Cold Provenance & Migration Record  
 > **Origin Snapshot:** `e:\PROJECTS\GITHUB\az4mary\zyne.store @ 2235f35` (untouched; read-only source — zero modifications or deletions)  
-> **Target Repository:** `E:\PROJECTS\GITHUB\az4mary\context-management` (flat single-project repository; 1 repo per project; current Git remote `origin` URL: `https://github.com/az4mary/ROOT.git`, baseline initial commit `a4a17bf`; subsequently pointed directly to `context-management.git` and decoupled from `zyne.store` on `2026-12-23`)  
+> **Target Repository:** `E:\PROJECTS\GITHUB\az4mary\context-management` (flat single-project repository; 1 repo per project; initial Git remote `origin` URL: `https://github.com/az4mary/ROOT.git`, baseline initial commit `a4a17bf`; subsequently pointed directly to `context-management.git` and decoupled from `zyne.store` on `2026-12-23`)  
 > **Active Lead:** **Hannah Lindholm** (`8d592729-6bae-4f7b-b055-ecac0bd659fb`) | **Assistant:** **Julian Kessler** (`69c4ceb6-2c55-47f6-8316-865d24d1c2c0`)  
 > **Verification Status:** 5/5 Independent QA PASS; committed and pushed to origin/main.
 

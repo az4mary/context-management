@@ -23,6 +23,7 @@ description: Lean static project router, isolation boundary, Git workflow, and c
 | `memory-bank/` | Live state (`projectBrief.md`, `activeContext.md`, `tasks.json`, specialist handovers) | Updated every substantive turn (`handover:`) |
 | `.agents/` | On-demand `rules/` and `skills/` loaded by trigger | Edit only between sessions |
 | `index.md` | Active Day-1 catalog (`< 40` entries; auto-promotes at `>= 40` or parallel subagents) | **Coordinator-only** writes |
+| `README.md` | Repository overview and human-readable navigation guide | Update on structural milestones |
 
 ## 3. Subagent Isolation & Coordinator-Only Indexes (Agreement #3)
 
