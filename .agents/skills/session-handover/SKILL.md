@@ -3,7 +3,9 @@ name: session-handover
 description: >-
   Execute crash-safe every-substantive-turn state synchronization, mandatory
   pre-compaction Git gates, and clean session close or phase-pivot archival in
-  context-management without relying on out-of-workspace JSONL transcripts.
+  context-management without relying on out-of-workspace JSONL transcripts. Do
+  not use for ingesting new raw/ sources, running periodic wiki lint audits, or
+  routine read-only Q&A turns.
 ---
 
 # Session Handover & Continuity — Operating Skill (`context-management`)

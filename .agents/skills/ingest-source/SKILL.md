@@ -3,7 +3,9 @@ name: ingest-source
 description: >-
   Ingest immutable source documents placed in raw/ into synthesized living
   knowledge under wiki/ using fresh disposable subagents, coordinator-only
-  index maintenance, and structured Git provenance in context-management.
+  index maintenance, and structured Git provenance in context-management. Do
+  not use for routine Q&A lookups, editing existing wiki pages without new
+  raw/ sources, or session handover sync.
 ---
 
 # Ingest Source — Operating Skill (`context-management`)

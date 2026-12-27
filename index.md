@@ -2,12 +2,12 @@
 
 > **Two-Stage Scaling Rule (Agreement #4; Coordinator-Only Writes per Agreement #3):** Stay single-file across `wiki/`, `deliverables/`, and `sessions/` while total cataloged entries remain `< 40` (`raw/` is split on Day 1 into [raw/_index.md](raw/_index.md)). Automatically promote this file into a concise Master Directory Map + per-folder `_index.md` files (`wiki/_index.md`, `deliverables/_index.md`, `sessions/_index.md`) at `>= 40` entries **or** whenever running parallel subagents.
 
-**Workspace Scope:** `E:\PROJECTS\GITHUB\az4mary\context-management` (completely independent standalone single-project repository; decoupled from `zyne.store` per Owner Ratification `2026-12-23`).  
+**Workspace Scope:** `E:\PROJECTS\GITHUB\az4mary\context-management` (completely independent standalone single-project repository).  
 **Current Entry Count:** `4` active entries (`< 40` single-file stage; `4` immutable sources cataloged separately in `raw/_index.md`).
 
 ## Living Knowledge (`wiki/`)
 
-- [context-window-management-guide.md](wiki/context-window-management-guide.md) — Canonical Chief Context Architect master handbook (`891` lines, `12` sections `0–11`, top-of-file Read-Ceiling Guard banner; use Heading-Based Jump Map in `.agents/skills/context-window-architect/SKILL.md`—never bulk-read).
+- [context-window-management-guide.md](wiki/context-window-management-guide.md) — Canonical Chief Context Architect master handbook (`12` sections `0–11`, top-of-file Read-Ceiling Guard banner; see current Git blob for line count; use Heading-Based Jump Map in `.agents/skills/context-window-architect/SKILL.md`—never bulk-read).
 
 ## Deliverables (`deliverables/`)
 

@@ -2,7 +2,7 @@
 
 ## 1. Mission & Scope
 
-`context-management` (`E:\PROJECTS\GITHUB\az4mary\context-management`, `origin: https://github.com/az4mary/context-management.git`) is a completely independent, standalone single-project repository (`1 repo per project`, decoupled from `zyne.store` per Owner Ratification `2026-12-23`) implementing our zero-degradation, long-horizon Context Engineering architecture in Google Antigravity.
+`context-management` (`E:\PROJECTS\GITHUB\az4mary\context-management`, `origin: https://github.com/az4mary/context-management.git`) is a completely independent, standalone single-project repository (`1 repo per project`) implementing our zero-degradation, long-horizon Context Engineering architecture in Google Antigravity.
 
 - **Flat Single-Project Layout:** Top-level workspace stays lean and flat (`.git/`, `.gitattributes`, `.gitignore`, static router `AGENTS.md`, coordinator-only `index.md`, `README.md`, `.agents/`, `raw/`, `wiki/`, `sessions/`, `deliverables/`, and `memory-bank/`).
 - **Canonical Specification:** Governed by the owner-ratified [2026-12-20-context-management-architecture-prd.md](../deliverables/2026-12-20-context-management-architecture-prd.md) (Gate A, Gate B Option 2, Toggle 1, Toggle 2 Option A).
@@ -11,7 +11,7 @@
 
 ## 2. Core Architecture Questions Addressed
 
-1. How do we maintain `< 30K` boot footprints and `<= 65K` routine operating windows while stewarding an `891`-line, 12-section (`0–11`) master handbook and `1,900+` lines of immutable raw audit/remediation records?
+1. How do we maintain `< 30K` boot footprints and `<= 65K` routine operating windows while stewarding a 12-section (`0–11`) master handbook (see current Git blob) and `1,900+` lines of immutable raw audit/remediation records?
 2. How do we prevent parallel subagent index write races while preserving low-friction Day-1 ergonomics and purely task-driven subagent model/thinking selection?
 3. How do we guarantee crash-safe cross-session continuity purely inside Git without depending on out-of-workspace native JSONL transcripts?
 4. How do we keep `memory-bank/activeContext.md` lean without enforcing brittle, arbitrary line or token caps?

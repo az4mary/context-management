@@ -269,7 +269,7 @@ Dedicate the very first session exclusively to building durable external state b
    - **Why JSON over Markdown?** Models are empirically far less likely to accidentally rewrite, condense, or drop structured JSON fields than Markdown bullet lists.
    - **Hard Invariant:** *"Never delete, weaken, or modify existing feature specifications in `feature_list.json`. Only flip `"passes": false` to `"passes": true` after every step passes end-to-end verification."*
 2. **`progress.md` (Shift Handoff Log):** Reverse-chronological log (< 150 lines; archive older entries into `progress-archive.md`).
-3. **`init.ps1` / `init.sh` (Deterministic Bootstrap & Smoke Test):** One command that starts services, runs build/typecheck, and executes a fast baseline smoke test—saving 2K–10K tokens of rediscovery every shift.
+3. **`init.ps1` / `init.sh` (Baseline Verification):** Use an approved bootstrap that checks required tools and stops at the first failed build or smoke check. Measure any reduction in repeated discovery work.
 4. **`architecture.md` / `DECISIONS.md` (Immutable Reference Map):** Directory tree, core interfaces, invariants, and numbered ADRs (< 3,000 tokens so it stays cheap to cache).
 5. **Initial Git Baseline Commit:** Guarantees clean diffing and instant rollback from Shift 1 onward.
 
@@ -761,18 +761,33 @@ Do **not** trust vendor NIAH scores for your project. Build a lightweight 4-test
 
 **3. `init.ps1` (Deterministic Windows Bootstrap & Smoke Test):**
 ```powershell
-$ErrorActionPreference = "Stop"
-Write-Host "[1/3] Checking Git and runtime..."
-git status -sb
-node -v
+#Requires -Version 5.1
+$ErrorActionPreference = 'Stop'
 
-Write-Host "[2/3] Running build / typecheck..."
-npm run build
+function Invoke-CheckedNativeCommand {
+    param([string]$Name, [string[]]$Arguments)
+    $app = Get-Command -Name $Name -CommandType Application -ErrorAction Stop | Select-Object -First 1
+    $saved = $ErrorActionPreference
+    try {
+        $global:LASTEXITCODE = $null
+        $ErrorActionPreference = 'Continue'
+        & $app.Source @Arguments
+        $code = $global:LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $saved
+    }
+    if ($null -eq $code) { throw "$Name returned no exit code." }
+    if ($code -ne 0) { throw "$Name failed with exit code $code." }
+}
 
-Write-Host "[3/3] Running baseline smoke test..."
-npm run test:smoke
-Write-Host "Baseline GREEN. Ready for single-feature execution."
+Invoke-CheckedNativeCommand 'git' @('status', '-sb')
+Invoke-CheckedNativeCommand 'node' @('-v')
+Invoke-CheckedNativeCommand 'npm.cmd' @('run', 'build')
+Invoke-CheckedNativeCommand 'npm.cmd' @('run', 'test:smoke')
+Write-Host 'Baseline GREEN. Required checks passed.'
 ```
+
+This example targets Windows PowerShell 5.1 and PowerShell 7.x on Windows. It checks native exit codes because 5.1 lacks `$PSNativeCommandUseErrorActionPreference` and newer versions can leave it disabled. A warning on stderr alone does not mean failure. Require Git, Node.js, npm.cmd and the named scripts. Add separate service startup and type checks when the build does not cover them.
 
 ### 10.2 AI-to-AI Consultation Brief Template (`CONSULTATION-BRIEF.md`)
 
