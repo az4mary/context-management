@@ -3,7 +3,7 @@
 > **Two-Stage Scaling Rule (Agreement #4; Coordinator-Only Writes per Agreement #3):** Stay single-file across `wiki/`, `deliverables/`, and `sessions/` while total cataloged entries remain `< 40` (`raw/` is split on Day 1 into [raw/_index.md](raw/_index.md)). Automatically promote this file into a concise Master Directory Map + per-folder `_index.md` files (`wiki/_index.md`, `deliverables/_index.md`, `sessions/_index.md`) at `>= 40` entries **or** whenever running parallel subagents.
 
 **Workspace Scope:** `E:\PROJECTS\GITHUB\az4mary\context-management` (completely independent standalone single-project repository).  
-**Current Entry Count:** `4` active entries (`< 40` single-file stage; `5` immutable sources cataloged separately in `raw/_index.md`).
+**Current Entry Count:** `4` active entries (`< 40` single-file stage; `7` immutable sources cataloged separately in `raw/_index.md`).
 
 ## Living Knowledge (`wiki/`)
 
@@ -20,7 +20,7 @@
 
 ## Separate Indexes & Live State Pointers
 
-- **Immutable Raw Sources (Do NOT preload on routine Q&A boots):** [raw/_index.md](raw/_index.md) — Read-only catalog of `5` immutable audit, remediation, and Gemini Web research documents; inspect via fresh disposable subagents only.
+- **Immutable Raw Sources (Do NOT preload on routine Q&A boots):** [raw/_index.md](raw/_index.md) — Read-only catalog of `7` immutable audit, remediation, and Gemini Web research/alignment documents; inspect via fresh disposable subagents only.
 - **Live Session State (`memory-bank/`):**
   - [memory-bank/activeContext.md](memory-bank/activeContext.md) — Active objective, locked decisions, file pointers, blockers, and immediate next action.
   - [memory-bank/tasks.json](memory-bank/tasks.json) — Machine-readable milestone tracker, remediation gate state, and compaction counter.

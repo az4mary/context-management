@@ -22,8 +22,9 @@
     "subagent_model_policy": "purely task-driven subagent model and thinking-level selection",
     "owner_approval_policy": "Hannah Lindholm + Claire (Gemini Web ec0a2d40d8b95622) MUST reach Joint Agreement grounded strictly in validated verified facts (never guesses or trial-and-error) before presenting ONE single Yes/No approval gate to Architect (Owner) (never Option A/B/C/D menus)",
     "research_policy": "all external/primary-source research MUST run in Gemini Web (Neon High) via personal Research Assistant Nadia Kowalski (https://gemini.google.com/app/1641992830ab74a2) and be permanently persisted inside raw/YYYY-MM-DD-<slug>.md (indexed in raw/_index.md with thread URL and LF SHA-256); never discard research data; honor Architect (Owner) hold on autonomous Gemini Web chat continuation until lifted",
-    "peer_alignment_partner": "Claire (Gemini Web Neon High, https://gemini.google.com/app/ec0a2d40d8b95622)",
+    "peer_alignment_partner": "Claire Donovan - Principal Systems Architecture Reviewer (Gemini Web, https://gemini.google.com/app/ec0a2d40d8b95622)",
     "research_assistant": "Nadia Kowalski (Gemini Web Neon High, https://gemini.google.com/app/1641992830ab74a2)",
+    "tri_agent_hub_beta_policy": "tri-agent-hub MCP is in beta: on ANY MCP error or unexpected model override, stop immediately and report exact errors to Architect (Owner) instead of retrying.",
     "installed_skills_policy": "use all relevant installed skills for every task with zero exceptions (agent-identity-chat-format, agent-git-commit-push, context-window-architect, ingest-source, session-handover, wiki-lint, gemini-web-deep-research)",
     "standalone_gap_closure_2026_12_27": "Added .agents/skills/wiki-lint/SKILL.md (Agreements #1 & #4), added concise 1-sentence negative triggers to ingest-source and session-handover SKILL.md (all 4 skills compliant), codified single-decision owner approval gate in context-window-architect/SKILL.md Law 6, de-hardcoded handbook line counts across companion files, and applied & verified HCM-003.",
     "qa_verification": "Independent pro QA & Wiki Lint PASS (2026-12-27): 906-line handbook (exact HCM-003 diff + HCM-011 at L906), PS 5.1.26100.9444 parse (0 errors) + synthetic exit-code tests PASS (pwsh not installed on host; pre-patch PS 7.7.0 passed), 4/4 skills compliant with negative triggers, 16,751 B (~4,188 est. tokens) Turn-1 cold boot, 87/87 relative links + 87/87 TOC anchors + 12/12 Jump Map verbatim matches, max H2 157 L / 17,592 B, 4/4 raw SHA-256 LF parity, 0 BOM/CRLF."
@@ -87,10 +88,33 @@
       "notes": "Schedule cross-discipline Prompt Expert Agent consultation after authorized handbook remediation patches complete."
     }
   ],
+  "context_bloat_investigation": {
+    "status": "active_q1_to_q6_joint_evidence_mandate",
+    "audit_file": "raw/2026-12-28-context-bloat-empirical-audit.md",
+    "claire_alignment_file": "raw/2026-12-28-claire-context-bloat-alignment.md",
+    "owner_six_questions": [
+      "Q1: What exactly is stored in the context window in this particular chat?",
+      "Q2: What cannot be deleted from the context window during controlled compaction?",
+      "Q3: What can be deleted from the context window during controlled compaction?",
+      "Q4: What is the specific command to delete each bloat during controlled compaction?",
+      "Q5: At what usage level should controlled compaction be triggered?",
+      "Q6: How many controlled compactions are needed before reset and why?"
+    ],
+    "pre_compact_9_telemetry": {
+      "captured_at": "2026-12-28T06:34:55-06:00",
+      "total_tokens": "137.4K / 512K (27%)",
+      "instructions_and_tools": "26.3K (+2.6K mid-session vs 23.7K post-#8)",
+      "conversation": "111K",
+      "free": "374.6K",
+      "gemini_weekly_left": "55%",
+      "gemini_5h_left": "80%"
+    },
+    "evidence_rule": "Zero baseless assumptions; every claim in Q1-Q6 must carry an explicit Evidence Tier and be jointly aligned with Claire Donovan (and Nadia Kowalski for undocumented Antigravity platform internals). Do NOT rush archive/reset until Q1-Q6 are jointly resolved and approved by Architect (Owner)."
+  },
   "compaction_state": {
-    "compactions_since_reset": 0,
+    "compactions_since_reset": 8,
     "max_before_reset": 2,
-    "last_compaction_at": null,
-    "policy": "Sync-gated /compact via session-handover skill (Agreement #5); force fresh-chat reset after 2 compactions, in Red Band (> 50% or 100K-150K), or on phase shifts."
+    "last_compaction_at": "2026-12-28T09:34:17Z",
+    "policy": "Sync-gated /compact via session-handover skill (Agreement #5). Owner explicitly initiated pre-compaction #9 (2026-12-28 06:36) to keep this chat active while completing Q1-Q6 evidence validation with Claire Donovan and Nadia Kowalski; increment to 9 post-compact."
   }
 }
