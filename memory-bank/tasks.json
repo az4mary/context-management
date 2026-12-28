@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project": "context-management (Standalone Independent Repository)",
   "workspace_root": "E:\\PROJECTS\\GITHUB\\az4mary\\context-management",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "provenance": {
     "repository_mode": "standalone_independent",
     "decoupled_from": "zyne.store (decoupled 2026-12-23 per Owner Ratification Gate B Option 2)",
@@ -20,7 +20,11 @@
     "toggle_1": "dedicated subagent commit and push every turn for a clean workspace (git status --short empty), except when Architect (owner) explicitly advises otherwise",
     "toggle_2": "ratified PRD placed at deliverables/2026-12-20-context-management-architecture-prd.md (canonical Gemini Gem Knowledge export source); all repo files relocated and named per Directory Tree specifications",
     "subagent_model_policy": "purely task-driven subagent model and thinking-level selection",
-    "owner_approval_policy": "single jointly agreed decision per owner approval gate (never present Option A/B/C/D menus)",
+    "owner_approval_policy": "Hannah Lindholm + Claire (Gemini Web ec0a2d40d8b95622) MUST reach Joint Agreement grounded strictly in validated verified facts (never guesses or trial-and-error) before presenting ONE single Yes/No approval gate to Architect (Owner) (never Option A/B/C/D menus)",
+    "research_policy": "all external/primary-source research MUST run in Gemini Web (Neon High) via personal Research Assistant Nadia Kowalski (https://gemini.google.com/app/1641992830ab74a2) and be permanently persisted inside raw/YYYY-MM-DD-<slug>.md (indexed in raw/_index.md with thread URL and LF SHA-256); never discard research data; honor Architect (Owner) hold on autonomous Gemini Web chat continuation until lifted",
+    "peer_alignment_partner": "Claire (Gemini Web Neon High, https://gemini.google.com/app/ec0a2d40d8b95622)",
+    "research_assistant": "Nadia Kowalski (Gemini Web Neon High, https://gemini.google.com/app/1641992830ab74a2)",
+    "installed_skills_policy": "use all relevant installed skills for every task with zero exceptions (agent-identity-chat-format, agent-git-commit-push, context-window-architect, ingest-source, session-handover, wiki-lint, gemini-web-deep-research)",
     "standalone_gap_closure_2026_12_27": "Added .agents/skills/wiki-lint/SKILL.md (Agreements #1 & #4), added concise 1-sentence negative triggers to ingest-source and session-handover SKILL.md (all 4 skills compliant), codified single-decision owner approval gate in context-window-architect/SKILL.md Law 6, de-hardcoded handbook line counts across companion files, and applied & verified HCM-003.",
     "qa_verification": "Independent pro QA & Wiki Lint PASS (2026-12-27): 906-line handbook (exact HCM-003 diff + HCM-011 at L906), PS 5.1.26100.9444 parse (0 errors) + synthetic exit-code tests PASS (pwsh not installed on host; pre-patch PS 7.7.0 passed), 4/4 skills compliant with negative triggers, 16,751 B (~4,188 est. tokens) Turn-1 cold boot, 87/87 relative links + 87/87 TOC anchors + 12/12 Jump Map verbatim matches, max H2 157 L / 17,592 B, 4/4 raw SHA-256 LF parity, 0 BOM/CRLF."
   },
@@ -70,9 +74,10 @@
     "requires_owner_approval_per_patch": true,
     "source_reports": [
       "raw/handbook-independent-audit.md",
-      "raw/handbook-remediation-plan.md"
+      "raw/handbook-remediation-plan.md",
+      "raw/2026-12-27-hcm-004-adk-primary-source-research.md"
     ],
-    "notes": "HCM-011 (now L906) and revised HCM-003 (targets Windows PS 5.1/7.x Invoke-CheckedNativeCommand + baseline wording + stderr/exit-code note; post-patch verified on PS 5.1.26100.9444, pre-patch synthetic pass on PS 7.7.0) are applied in wiki/context-window-management-guide.md (now 906 lines: +4 Read-Ceiling Guard banner, +15 HCM-003). Remaining 13 patches require joint agreement and explicit owner authorization one patch at a time (next in Wave 1: HCM-004)."
+    "notes": "HCM-011 (now L906) and revised HCM-003 (targets Windows PS 5.1/7.x Invoke-CheckedNativeCommand + baseline wording + stderr/exit-code note; post-patch verified on PS 5.1.26100.9444, pre-patch synthetic pass on PS 7.7.0) are applied in wiki/context-window-management-guide.md (now 906 lines: +4 Read-Ceiling Guard banner, +15 HCM-003). HCM-004 primary-source research is verified and permanently archived by personal Research Assistant Nadia Kowalski (https://gemini.google.com/app/1641992830ab74a2 -> raw/2026-12-27-hcm-004-adk-primary-source-research.md, SHA-256 C1AB787B...); next step is aligning the fact-verified 6-line replacement block (L438-L439, L445-L446, L710, L867; 0 net line delta) with Claire (https://gemini.google.com/app/ec0a2d40d8b95622) to obtain Hannah + Claire Joint Agreement before Architect (Owner) Yes/No approval. Downstream HCM-015 note: update legacy google.github.io/adk-docs references to canonical https://adk.dev/."
   },
   "post_patches_queue": [
     {

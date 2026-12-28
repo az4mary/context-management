@@ -6,7 +6,7 @@ Long-running agent sessions lose time when every new chat has to reread old tran
 
 - The [ratified architecture PRD](deliverables/2026-12-20-context-management-architecture-prd.md) defines the canonical standalone governance model (flat single-level directory structure, subagent-delegated every-turn commit and push, and purely task-driven subagent selection).
 - The [migration record](sessions/2026-12-19-context-management-migration.md) and [active context](memory-bank/activeContext.md) track initial provenance and live session continuity.
-- The [handbook remediation ledger](memory-bank/tasks.json) is **OPEN (0)**. `HCM-011` and `HCM-003` are applied and verified; `13` remediation IDs remain, with `HCM-004` next in Wave 1 awaiting explicit owner authorization.
+- The [handbook remediation ledger](memory-bank/tasks.json) is **OPEN (0)**. `HCM-011` and `HCM-003` are applied and verified; `13` remediation IDs remain (`HCM-004` primary-source research is archived in `raw/`, pending joint alignment with Claire before `Architect (Owner)` approval).
 
 ## Start here
 
